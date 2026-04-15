@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    
+</head>
+<body>
+    <h1>All Users</h1>
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phon no.</th>
+            <th>Age</th>
+        </tr>
+        <tr th:each="user : ${users}">
+            <td th:text="${user.usr}"></td>
+            <td th:text="${user.eml}"></td>
+            <td th:text="${user.phno}"></td>
+            <td th:text="${user.age}"></td>
+            <td> <a th:href="@{/edit/{id}(id=${user.id})}">Edit</a></td>
+        </tr>
+    </table>    
+</body>
+</html>
